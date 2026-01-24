@@ -124,3 +124,22 @@ npm test
 > **Примечание:** Это демо-версия с данными в памяти. 
 > Изменения не сохраняются после перезапуска сервера.
 > Первая загрузка может занять ~30 секунд (холодный старт Render).
+
+## Демонстрация работы
+
+### Список объявлений
+Главная страница с карточками объявлений, фильтрами и пагинацией.
+<img width="1521" height="942" alt="image" src="https://github.com/mrdrayz/avito-moderation/blob/main/demo-images/mainLight.png" />
+<img width="1521" height="942" alt="image" src="https://github.com/mrdrayz/avito-moderation/blob/main/demo-images/mainDark.png" />
+
+### Детальный просмотр
+Страница объявления с галереей, информацией о продавце и панелью модератора.
+<img width="1521" height="942" alt="image" src="https://github.com/mrdrayz/avito-moderation/blob/main/demo-images/ad.png" />
+<img width="1521" height="942" alt="image" src="https://github.com/mrdrayz/avito-moderation/blob/main/demo-images/adDark.png" />
+<img width="1521" height="942" alt="image" src="https://github.com/mrdrayz/avito-moderation/blob/main/demo-images/adFull.png" />
+<img width="1521" height="942" alt="image" src="https://github.com/mrdrayz/avito-moderation/blob/main/demo-images/adFullDark.png" />
+
+### Статистика
+Страница с метриками и графиками активности.
+<img width="1521" height="942" alt="image" src="https://github.com/mrdrayz/avito-moderation/blob/main/demo-images/stats.png" />
+<img width="1521" height="942" alt="image" src="https://github.com/mrdrayz/avito-moderation/blob/main/demo-images/statsDark.png" />
