@@ -12,7 +12,6 @@ const AdsPagination: React.FC<AdsPaginationProps> = ({ pagination }) => {
 
   const handlePageChange = (_event: React.ChangeEvent<unknown>, page: number) => {
     setFilters({ page });
-    // Прокручиваем страницу вверх
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -31,14 +30,12 @@ const AdsPagination: React.FC<AdsPaginationProps> = ({ pagination }) => {
         gap: 2,
       }}
     >
-      {/* Информация о количестве */}
       <Typography variant="body2" color="text.secondary">
         Показано {(pagination.currentPage - 1) * pagination.itemsPerPage + 1} —{' '}
         {Math.min(pagination.currentPage * pagination.itemsPerPage, pagination.totalItems)} из{' '}
         {pagination.totalItems} объявлений
       </Typography>
 
-      {/* Пагинация */}
       <Pagination
         count={pagination.totalPages}
         page={pagination.currentPage}
@@ -48,7 +45,6 @@ const AdsPagination: React.FC<AdsPaginationProps> = ({ pagination }) => {
         showLastButton
       />
 
-      {/* Количество на странице */}
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <Typography variant="body2" color="text.secondary">
           На странице:

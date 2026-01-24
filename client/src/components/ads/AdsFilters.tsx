@@ -28,7 +28,6 @@ import {
 import { useFiltersStore } from '@/store';
 import type { AdStatus } from '@/types';
 
-// Опции статусов
 const statusOptions: { value: AdStatus; label: string }[] = [
   { value: 'pending', label: 'На модерации' },
   { value: 'approved', label: 'Одобрено' },
@@ -36,7 +35,6 @@ const statusOptions: { value: AdStatus; label: string }[] = [
   { value: 'draft', label: 'Черновик' },
 ];
 
-// Опции сортировки
 const sortOptions = [
   { value: 'createdAt-desc', label: 'Сначала новые' },
   { value: 'createdAt-asc', label: 'Сначала старые' },
@@ -45,7 +43,6 @@ const sortOptions = [
   { value: 'priority-desc', label: 'Сначала срочные' },
 ];
 
-// Категории (в реальном приложении получали бы с сервера)
 const categoryOptions = [
   { value: 1, label: 'Электроника' },
   { value: 2, label: 'Одежда' },
@@ -63,7 +60,6 @@ const AdsFilters: React.FC = () => {
     filters.maxPrice || 1000000,
   ]);
 
-  // Обработчик поиска
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchValue(e.target.value);
   };
@@ -78,19 +74,16 @@ const AdsFilters: React.FC = () => {
     }
   };
 
-  // Обработчик статусов
   const handleStatusChange = (event: any) => {
     const value = event.target.value as AdStatus[];
     setFilters({ status: value, page: 1 });
   };
 
-  // Обработчик категории
   const handleCategoryChange = (event: any) => {
     const value = event.target.value;
     setFilters({ categoryId: value || undefined, page: 1 });
   };
 
-  // Обработчик сортировки
   const handleSortChange = (event: any) => {
     const [sortBy, sortOrder] = event.target.value.split('-');
     setFilters({
@@ -99,7 +92,6 @@ const AdsFilters: React.FC = () => {
     });
   };
 
-  // Обработчик цены
   const handlePriceChange = (_event: Event, newValue: number | number[]) => {
     setPriceRange(newValue as [number, number]);
   };
@@ -112,17 +104,14 @@ const AdsFilters: React.FC = () => {
     });
   };
 
-  // Сброс фильтров
   const handleReset = () => {
     resetFilters();
     setSearchValue('');
     setPriceRange([0, 1000000]);
   };
 
-  // Текущее значение сортировки
   const currentSort = `${filters.sortBy || 'createdAt'}-${filters.sortOrder || 'desc'}`;
 
-  // Проверяем, есть ли активные фильтры
   const hasActiveFilters =
     (filters.status && filters.status.length > 0) ||
     filters.categoryId ||
@@ -132,9 +121,7 @@ const AdsFilters: React.FC = () => {
 
   return (
     <Paper sx={{ p: 2, mb: 3 }}>
-      {/* Основная строка с поиском и сортировкой */}
       <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', alignItems: 'center' }}>
-        {/* Поиск */}
         <TextField
           placeholder="Поиск по названию..."
           value={searchValue}
@@ -164,7 +151,6 @@ const AdsFilters: React.FC = () => {
           }}
         />
 
-        {/* Кнопка поиска */}
         <Button
           variant="contained"
           onClick={handleSearchSubmit}
@@ -173,7 +159,6 @@ const AdsFilters: React.FC = () => {
           Найти
         </Button>
 
-        {/* Сортировка */}
         <FormControl size="small" sx={{ minWidth: 200 }}>
           <InputLabel>Сортировка</InputLabel>
           <Select
@@ -189,7 +174,6 @@ const AdsFilters: React.FC = () => {
           </Select>
         </FormControl>
 
-        {/* Кнопка раскрытия фильтров */}
         <Button
           variant="outlined"
           onClick={() => setExpanded(!expanded)}
@@ -208,10 +192,8 @@ const AdsFilters: React.FC = () => {
         </Button>
       </Box>
 
-      {/* Расширенные фильтры */}
       <Collapse in={expanded}>
         <Box sx={{ mt: 3, display: 'flex', gap: 3, flexWrap: 'wrap' }}>
-          {/* Фильтр по статусу */}
           <FormControl size="small" sx={{ minWidth: 200 }}>
             <InputLabel>Статус</InputLabel>
             <Select
@@ -234,7 +216,6 @@ const AdsFilters: React.FC = () => {
             </Select>
           </FormControl>
 
-          {/* Фильтр по категории */}
           <FormControl size="small" sx={{ minWidth: 200 }}>
             <InputLabel>Категория</InputLabel>
             <Select
@@ -251,7 +232,6 @@ const AdsFilters: React.FC = () => {
             </Select>
           </FormControl>
 
-          {/* Фильтр по цене */}
           <Box sx={{ minWidth: 300 }}>
             <Typography variant="body2" gutterBottom>
               Цена: {priceRange[0].toLocaleString()} ₽ — {priceRange[1].toLocaleString()} ₽
@@ -268,7 +248,6 @@ const AdsFilters: React.FC = () => {
             />
           </Box>
 
-          {/* Кнопка сброса */}
           <Button
             variant="text"
             color="error"

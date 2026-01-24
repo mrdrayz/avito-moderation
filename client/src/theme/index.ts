@@ -4,7 +4,7 @@ export const lightTheme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#00AAFF', // Цвет Avito
+      main: '#00AAFF', 
       light: '#33BBFF',
       dark: '#0088CC',
     },

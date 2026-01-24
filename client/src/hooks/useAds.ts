@@ -28,9 +28,8 @@ export const useAds = (): UseAdsReturn => {
       const response = await adsApi.getAds(filters, signal);
       setAds(response.ads);
       setPagination(response.pagination);
-      setAdsList(response.ads); // Сохраняем в store для навигации
+      setAdsList(response.ads); 
     } catch (err) {
-      // Игнорируем ошибку отмены запроса
       if (err instanceof Error && err.name === 'CanceledError') {
         return;
       }
@@ -41,12 +40,10 @@ export const useAds = (): UseAdsReturn => {
   }, [filters, setAdsList]);
 
   useEffect(() => {
-    // Создаём AbortController для отмены запроса
     const abortController = new AbortController();
 
     fetchAds(abortController.signal);
 
-    // Отменяем запрос при размонтировании или изменении фильтров
     return () => {
       abortController.abort();
     };

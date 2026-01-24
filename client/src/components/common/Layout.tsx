@@ -1,6 +1,6 @@
 import React from 'react';
-import { Box, Container } from '@mui/material';
-import Header from './Header.tsx';
+import { Box } from '@mui/material';
+import Header from './Header';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -8,11 +8,28 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: '100vh',
+        maxWidth: '100vw',
+        overflowX: 'hidden',
+      }}
+    >
       <Header />
-      <Container component="main" maxWidth="xl" sx={{ flexGrow: 1, py: 3 }}>
+      <Box
+        component="main"
+        sx={{
+          flexGrow: 1,
+          py: 2,
+          px: { xs: 1, sm: 2, md: 3 },
+          maxWidth: '100%',
+          overflowX: 'hidden',
+        }}
+      >
         {children}
-      </Container>
+      </Box>
     </Box>
   );
 };

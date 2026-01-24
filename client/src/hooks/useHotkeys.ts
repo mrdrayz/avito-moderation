@@ -9,7 +9,6 @@ interface HotkeyConfig {
 export const useHotkeys = (hotkeys: HotkeyConfig[]) => {
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
-      // Игнорируем, если фокус в поле ввода
       const target = event.target as HTMLElement;
       if (
         target.tagName === 'INPUT' ||

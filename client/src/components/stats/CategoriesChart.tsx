@@ -17,11 +17,10 @@ interface CategoriesChartProps {
 const CategoriesChart: React.FC<CategoriesChartProps> = ({ data }) => {
   const theme = useTheme();
 
-  // Преобразуем объект в массив и сортируем по убыванию
   const chartData = Object.entries(data)
     .map(([name, value]) => ({ name, value }))
     .sort((a, b) => b.value - a.value)
-    .slice(0, 10); // Показываем топ-10 категорий
+    .slice(0, 10); 
 
   return (
     <Paper sx={{ p: 3, height: 400 }}>

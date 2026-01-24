@@ -16,7 +16,6 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, title }) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
 
-  // Если нет изображений, показываем placeholder
   const displayImages = images.length > 0 
     ? images 
     : ['https://via.placeholder.com/600x400?text=Нет+фото'];
@@ -35,7 +34,6 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, title }) => {
 
   return (
     <Box>
-      {/* Основное изображение */}
       <Box
         sx={{
           position: 'relative',
@@ -60,7 +58,6 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, title }) => {
           onClick={() => setModalOpen(true)}
         />
 
-        {/* Кнопка увеличения */}
         <IconButton
           onClick={() => setModalOpen(true)}
           sx={{
@@ -75,7 +72,6 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, title }) => {
           <ZoomIcon />
         </IconButton>
 
-        {/* Стрелки навигации */}
         {displayImages.length > 1 && (
           <>
             <IconButton
@@ -109,7 +105,6 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, title }) => {
           </>
         )}
 
-        {/* Счётчик изображений */}
         {displayImages.length > 1 && (
           <Box
             sx={{
@@ -130,7 +125,6 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, title }) => {
         )}
       </Box>
 
-      {/* Миниатюры */}
       {displayImages.length > 1 && (
         <Box
           sx={{
@@ -164,7 +158,6 @@ const ImageGallery: React.FC<ImageGalleryProps> = ({ images, title }) => {
         </Box>
       )}
 
-      {/* Модальное окно для увеличенного просмотра */}
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}

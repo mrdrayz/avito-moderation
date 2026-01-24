@@ -28,7 +28,6 @@ export const useStats = (): UseStatsReturn => {
     setError(null);
 
     try {
-      // Загружаем все данные параллельно
       const [summaryRes, activityRes, decisionsRes, categoriesRes] = await Promise.all([
         statsApi.getSummary(period, undefined, undefined, signal),
         statsApi.getActivityChart(period, undefined, undefined, signal),

@@ -9,7 +9,6 @@ import {
 } from '@mui/material';
 import {
   Person as PersonIcon,
-  Star as StarIcon,
   Inventory as AdsIcon,
   CalendarMonth as CalendarIcon,
 } from '@mui/icons-material';
@@ -29,7 +28,6 @@ const formatDate = (dateString: string): string => {
 };
 
 const SellerInfo: React.FC<SellerInfoProps> = ({ seller }) => {
-  // Преобразуем рейтинг из строки в число
   const ratingValue = parseFloat(seller.rating) || 0;
 
   return (

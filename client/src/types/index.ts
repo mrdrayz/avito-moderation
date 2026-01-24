@@ -1,10 +1,7 @@
-// Статусы объявлений
 export type AdStatus = 'pending' | 'approved' | 'rejected' | 'draft';
 
-// Приоритет объявления
 export type AdPriority = 'normal' | 'urgent';
 
-// Причины отклонения
 export type RejectionReason =
   | 'Запрещенный товар'
   | 'Неверная категория'
@@ -13,7 +10,6 @@ export type RejectionReason =
   | 'Подозрение на мошенничество'
   | 'Другое';
 
-// Продавец
 export interface Seller {
   id: number;
   name: string;
@@ -22,7 +18,6 @@ export interface Seller {
   registeredAt: string;
 }
 
-// История модерации
 export interface ModerationHistory {
   id: number;
   moderatorId: number;
@@ -33,7 +28,6 @@ export interface ModerationHistory {
   timestamp: string;
 }
 
-// Объявление
 export interface Advertisement {
   id: number;
   title: string;
@@ -51,7 +45,6 @@ export interface Advertisement {
   moderationHistory: ModerationHistory[];
 }
 
-// Пагинация
 export interface Pagination {
   currentPage: number;
   totalPages: number;
@@ -59,13 +52,11 @@ export interface Pagination {
   itemsPerPage: number;
 }
 
-// Ответ списка объявлений
 export interface AdsResponse {
   ads: Advertisement[];
   pagination: Pagination;
 }
 
-// Параметры фильтрации
 export interface AdsFilters {
   page?: number;
   limit?: number;
@@ -78,7 +69,6 @@ export interface AdsFilters {
   sortOrder?: 'asc' | 'desc';
 }
 
-// Статистика
 export interface StatsSummary {
   totalReviewed: number;
   totalReviewedToday: number;
@@ -90,7 +80,6 @@ export interface StatsSummary {
   averageReviewTime: number;
 }
 
-// Данные активности
 export interface ActivityData {
   date: string;
   approved: number;
@@ -98,14 +87,12 @@ export interface ActivityData {
   requestChanges: number;
 }
 
-// Данные решений
 export interface DecisionsData {
   approved: number;
   rejected: number;
   requestChanges: number;
 }
 
-// Модератор
 export interface Moderator {
   id: number;
   name: string;
@@ -122,5 +109,4 @@ export interface Moderator {
   permissions: string[];
 }
 
-// Периоды для статистики
 export type StatsPeriod = 'today' | 'week' | 'month' | 'custom';

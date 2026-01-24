@@ -22,7 +22,6 @@ interface AdCardProps {
   showCheckbox?: boolean;
 }
 
-// Цвета для статусов
 const statusConfig = {
   pending: { label: 'На модерации', color: 'warning' as const },
   approved: { label: 'Одобрено', color: 'success' as const },
@@ -30,17 +29,15 @@ const statusConfig = {
   draft: { label: 'Черновик', color: 'default' as const },
 };
 
-// Форматирование даты
 const formatDate = (dateString: string): string => {
   const date = new Date(dateString);
   return date.toLocaleDateString('ru-RU', {
     day: '2-digit',
     month: '2-digit',
-    year: 'numeric',
+    year: '2-digit',
   });
 };
 
-// Форматирование цены
 const formatPrice = (price: number): string => {
   return new Intl.NumberFormat('ru-RU', {
     style: 'currency',
@@ -70,6 +67,7 @@ const AdCard: React.FC<AdCardProps> = ({ ad, showCheckbox = false }) => {
     <Card
       sx={{
         height: '100%',
+        minWidth: 0, 
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
@@ -77,101 +75,104 @@ const AdCard: React.FC<AdCardProps> = ({ ad, showCheckbox = false }) => {
         borderColor: selected ? 'primary.main' : 'divider',
         transition: 'all 0.2s ease-in-out',
         '&:hover': {
-          transform: 'translateY(-4px)',
-          boxShadow: 4,
+          transform: 'translateY(-2px)',
+          boxShadow: 3,
         },
       }}
     >
-      {/* Чекбокс для bulk-операций */}
       {showCheckbox && (
         <Checkbox
           checked={selected}
           onClick={handleCheckboxClick}
+          size="small"
           sx={{
             position: 'absolute',
-            top: 8,
-            left: 8,
+            top: 2,
+            left: 2,
             zIndex: 1,
             bgcolor: 'background.paper',
-            borderRadius: 1,
-            '&:hover': {
-              bgcolor: 'background.paper',
-            },
+            borderRadius: 0.5,
+            p: 0,
           }}
         />
       )}
 
-      {/* Индикатор срочности */}
       {isUrgent && (
         <Chip
-          icon={<UrgentIcon />}
-          label="Срочное"
+          icon={<UrgentIcon sx={{ fontSize: 12 }} />}
+          label="Срочно"
           color="error"
           size="small"
           sx={{
             position: 'absolute',
-            top: 8,
-            right: 8,
+            top: 4,
+            right: 4,
             zIndex: 1,
+            height: 18,
+            fontSize: '0.65rem',
+            '& .MuiChip-label': { px: 0.5 },
+            '& .MuiChip-icon': { ml: 0.5, mr: -0.5 },
           }}
         />
       )}
 
       <CardActionArea onClick={handleCardClick} sx={{ flexGrow: 1 }}>
-        {/* Изображение */}
         <CardMedia
           component="img"
-          height="180"
-          image={ad.images[0] || 'https://via.placeholder.com/300x180?text=Нет+фото'}
+          height="100"
+          image={ad.images[0] || 'https://via.placeholder.com/200x100?text=Нет+фото'}
           alt={ad.title}
           sx={{ objectFit: 'cover' }}
         />
 
-        <CardContent sx={{ flexGrow: 1 }}>
-          {/* Название */}
+        <CardContent sx={{ p: 1, '&:last-child': { pb: 1 } }}>
           <Typography
-            variant="h6"
+            variant="body2"
             component="h2"
-            gutterBottom
             sx={{
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
+              fontWeight: 600,
+              fontSize: '0.8rem',
+              mb: 0.25,
             }}
           >
             {ad.title}
           </Typography>
 
-          {/* Цена */}
           <Typography
-            variant="h5"
             color="primary"
             fontWeight="bold"
-            gutterBottom
+            sx={{ fontSize: '0.9rem', mb: 0.5 }}
           >
             {formatPrice(ad.price)}
           </Typography>
 
-          {/* Категория */}
           <Chip
             label={ad.category}
             size="small"
             variant="outlined"
-            sx={{ mb: 1 }}
+            sx={{
+              height: 18,
+              fontSize: '0.6rem',
+              mb: 0.5,
+              '& .MuiChip-label': { px: 0.5 },
+            }}
           />
 
-          {/* Дата и статус */}
           <Box
             sx={{
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              mt: 2,
+              flexWrap: 'wrap',
+              gap: 0.25,
             }}
           >
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-              <ScheduleIcon fontSize="small" color="action" />
-              <Typography variant="body2" color="text.secondary">
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.25 }}>
+              <ScheduleIcon sx={{ fontSize: 10 }} color="action" />
+              <Typography sx={{ fontSize: '0.55rem', color: 'text.secondary' }}>
                 {formatDate(ad.createdAt)}
               </Typography>
             </Box>
@@ -180,6 +181,11 @@ const AdCard: React.FC<AdCardProps> = ({ ad, showCheckbox = false }) => {
               label={status.label}
               color={status.color}
               size="small"
+              sx={{
+                height: 16,
+                fontSize: '0.55rem',
+                '& .MuiChip-label': { px: 0.5 },
+              }}
             />
           </Box>
         </CardContent>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Box, Typography, CircularProgress, Alert } from '@mui/material';
+import { motion } from 'framer-motion';
 import {
   Assessment as TotalIcon,
   CheckCircle as ApprovedIcon,
@@ -13,9 +14,9 @@ import {
   CategoriesChart,
   PeriodFilter,
 } from '@/components/stats';
+import { AnimatedPage, FadeIn } from '@/components/common';
 import { useStats } from '@/hooks';
 
-// Форматирование времени
 const formatTime = (seconds: number): string => {
   if (seconds < 60) {
     return `${seconds} сек`;
@@ -42,7 +43,6 @@ const StatsPage: React.FC = () => {
     setPeriod,
   } = useStats();
 
-  // Состояние загрузки
   if (loading) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
@@ -51,19 +51,19 @@ const StatsPage: React.FC = () => {
     );
   }
 
-  // Ошибка
   if (error) {
     return (
-      <Box>
-        <Typography variant="h4" component="h1" gutterBottom>
-          Статистика модератора
-        </Typography>
-        <Alert severity="error">{error}</Alert>
-      </Box>
+      <AnimatedPage>
+        <Box>
+          <Typography variant="h4" component="h1" gutterBottom>
+            Статистика модератора
+          </Typography>
+          <Alert severity="error">{error}</Alert>
+        </Box>
+      </AnimatedPage>
     );
   }
 
-  // Получаем значение "Всего проверено" в зависимости от периода
   const getTotalReviewed = (): number => {
     if (!summary) return 0;
     switch (period) {
@@ -85,84 +85,99 @@ const StatsPage: React.FC = () => {
     custom: 'за период',
   };
 
+  const statCards = [
+    {
+      title: `Проверено ${periodLabels[period]}`,
+      value: getTotalReviewed(),
+      subtitle: `Всего: ${summary?.totalReviewed || 0}`,
+      icon: <TotalIcon />,
+      color: 'primary' as const,
+    },
+    {
+      title: 'Одобрено',
+      value: `${summary?.approvedPercentage?.toFixed(1) || 0}%`,
+      subtitle: 'от общего числа',
+      icon: <ApprovedIcon />,
+      color: 'success' as const,
+    },
+    {
+      title: 'Отклонено',
+      value: `${summary?.rejectedPercentage?.toFixed(1) || 0}%`,
+      subtitle: 'от общего числа',
+      icon: <RejectedIcon />,
+      color: 'error' as const,
+    },
+    {
+      title: 'Среднее время проверки',
+      value: formatTime(summary?.averageReviewTime || 0),
+      subtitle: 'на одно объявление',
+      icon: <TimeIcon />,
+      color: 'info' as const,
+    },
+  ];
+
   return (
-    <Box>
-      {/* Заголовок */}
-      <Typography variant="h4" component="h1" gutterBottom>
-        Статистика модератора
-      </Typography>
+    <AnimatedPage>
+      <Box>
+        <FadeIn>
+          <Typography variant="h4" component="h1" gutterBottom>
+            Статистика модератора
+          </Typography>
+        </FadeIn>
 
-      {/* Фильтр по периоду */}
-      <PeriodFilter value={period} onChange={setPeriod} />
+        <FadeIn delay={0.1}>
+          <PeriodFilter value={period} onChange={setPeriod} />
+        </FadeIn>
 
-      {/* Карточки метрик */}
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: {
-            xs: '1fr',
-            sm: 'repeat(2, 1fr)',
-            lg: 'repeat(4, 1fr)',
-          },
-          gap: 3,
-          mb: 3,
-        }}
-      >
-        <StatCard
-          title={`Проверено ${periodLabels[period]}`}
-          value={getTotalReviewed()}
-          subtitle={`Всего: ${summary?.totalReviewed || 0}`}
-          icon={<TotalIcon />}
-          color="primary"
-        />
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: {
+              xs: '1fr',
+              sm: 'repeat(2, 1fr)',
+              lg: 'repeat(4, 1fr)',
+            },
+            gap: 3,
+            mb: 3,
+          }}
+        >
+          {statCards.map((card, index) => (
+            <motion.div
+              key={card.title}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 + index * 0.1, duration: 0.3 }}
+            >
+              <StatCard {...card} />
+            </motion.div>
+          ))}
+        </Box>
 
-        <StatCard
-          title="Одобрено"
-          value={`${summary?.approvedPercentage?.toFixed(1) || 0}%`}
-          subtitle="от общего числа"
-          icon={<ApprovedIcon />}
-          color="success"
-        />
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: {
+              xs: '1fr',
+              lg: 'repeat(2, 1fr)',
+            },
+            gap: 3,
+            mb: 3,
+          }}
+        >
+          <FadeIn delay={0.4}>
+            <ActivityChart data={activityData} />
+          </FadeIn>
 
-        <StatCard
-          title="Отклонено"
-          value={`${summary?.rejectedPercentage?.toFixed(1) || 0}%`}
-          subtitle="от общего числа"
-          icon={<RejectedIcon />}
-          color="error"
-        />
+          <FadeIn delay={0.5}>
+            <DecisionsChart data={decisionsData} />
+          </FadeIn>
+        </Box>
 
-        <StatCard
-          title="Среднее время проверки"
-          value={formatTime(summary?.averageReviewTime || 0)}
-          subtitle="на одно объявление"
-          icon={<TimeIcon />}
-          color="info"
-        />
+        <FadeIn delay={0.6}>
+          <CategoriesChart data={categoriesData} />
+        </FadeIn>
       </Box>
-
-      {/* Графики */}
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: {
-            xs: '1fr',
-            lg: 'repeat(2, 1fr)',
-          },
-          gap: 3,
-          mb: 3,
-        }}
-      >
-        {/* График активности */}
-        <ActivityChart data={activityData} />
-
-        {/* Круговая диаграмма решений */}
-        <DecisionsChart data={decisionsData} />
-      </Box>
-
-      {/* График по категориям */}
-      <CategoriesChart data={categoriesData} />
-    </Box>
+    </AnimatedPage>
   );
 };
 

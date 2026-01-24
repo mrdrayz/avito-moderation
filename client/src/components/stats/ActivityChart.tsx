@@ -19,7 +19,6 @@ interface ActivityChartProps {
 const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
   const theme = useTheme();
 
-  // Форматируем данные для отображения
   const formattedData = data.map((item) => ({
     ...item,
     date: new Date(item.date).toLocaleDateString('ru-RU', {

@@ -11,7 +11,6 @@ import type {
   StatsPeriod,
 } from '@/types';
 
-// Создаём экземпляр axios с базовыми настройками
 const api = axios.create({
   baseURL: '/api/v1',
   headers: {
@@ -19,9 +18,7 @@ const api = axios.create({
   },
 });
 
-// API для объявлений
 export const adsApi = {
-  // Получить список объявлений
   getAds: async (filters: AdsFilters = {}, signal?: AbortSignal): Promise<AdsResponse> => {
     const params = new URLSearchParams();
 
@@ -41,19 +38,16 @@ export const adsApi = {
     return response.data;
   },
 
-  // Получить объявление по ID
   getAdById: async (id: number, signal?: AbortSignal): Promise<Advertisement> => {
     const response = await api.get<Advertisement>(`/ads/${id}`, { signal });
     return response.data;
   },
 
-  // Одобрить объявление
   approveAd: async (id: number): Promise<{ message: string; ad: Advertisement }> => {
     const response = await api.post(`/ads/${id}/approve`);
     return response.data;
   },
 
-  // Отклонить объявление
   rejectAd: async (
     id: number,
     reason: RejectionReason,
@@ -63,7 +57,6 @@ export const adsApi = {
     return response.data;
   },
 
-  // Вернуть на доработку
   requestChanges: async (
     id: number,
     reason: RejectionReason,
@@ -74,9 +67,7 @@ export const adsApi = {
   },
 };
 
-// API для статистики
 export const statsApi = {
-  // Получить общую статистику
   getSummary: async (
     period?: StatsPeriod,
     startDate?: string,
@@ -92,7 +83,6 @@ export const statsApi = {
     return response.data;
   },
 
-  // Получить данные активности
   getActivityChart: async (
     period?: StatsPeriod,
     startDate?: string,
@@ -110,7 +100,6 @@ export const statsApi = {
     return response.data;
   },
 
-  // Получить данные решений
   getDecisionsChart: async (
     period?: StatsPeriod,
     startDate?: string,
@@ -128,7 +117,6 @@ export const statsApi = {
     return response.data;
   },
 
-  // Получить данные по категориям
   getCategoriesChart: async (
     period?: StatsPeriod,
     startDate?: string,
@@ -148,9 +136,7 @@ export const statsApi = {
   },
 };
 
-// API для модератора
 export const moderatorApi = {
-  // Получить информацию о текущем модераторе
   getCurrentModerator: async (signal?: AbortSignal): Promise<Moderator> => {
     const response = await api.get<Moderator>('/moderators/me', { signal });
     return response.data;

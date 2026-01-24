@@ -2,7 +2,6 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AdsFilters, Advertisement } from '@/types';
 
-// Store для темы
 interface ThemeState {
   isDarkMode: boolean;
   toggleTheme: () => void;
@@ -20,7 +19,6 @@ export const useThemeStore = create<ThemeState>()(
   )
 );
 
-// Store для фильтров объявлений
 interface FiltersState {
   filters: AdsFilters;
   setFilters: (filters: Partial<AdsFilters>) => void;
@@ -44,7 +42,6 @@ export const useFiltersStore = create<FiltersState>((set) => ({
   resetFilters: () => set({ filters: defaultFilters }),
 }));
 
-// Store для выбранных объявлений (bulk операции)
 interface SelectedAdsState {
   selectedIds: number[];
   toggleSelection: (id: number) => void;
@@ -66,7 +63,6 @@ export const useSelectedAdsStore = create<SelectedAdsState>((set, get) => ({
   isSelected: (id) => get().selectedIds.includes(id),
 }));
 
-// Store для текущего объявления
 interface CurrentAdState {
   currentAd: Advertisement | null;
   setCurrentAd: (ad: Advertisement | null) => void;

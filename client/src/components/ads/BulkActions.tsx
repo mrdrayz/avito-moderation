@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Paper,
-  Box,
   Typography,
   Button,
   Checkbox,
@@ -18,7 +17,6 @@ import {
 import {
   CheckCircle as ApproveIcon,
   Cancel as RejectIcon,
-  SelectAll as SelectAllIcon,
   ClearAll as ClearAllIcon,
 } from '@mui/icons-material';
 import { useSelectedAdsStore } from '@/store';
@@ -145,7 +143,6 @@ const BulkActions: React.FC<BulkActionsProps> = ({ ads, onActionComplete }) => {
         </Button>
       </Paper>
 
-      {/* Диалог отклонения */}
       <Dialog open={rejectDialogOpen} onClose={() => setRejectDialogOpen(false)}>
         <DialogTitle>Массовое отклонение объявлений</DialogTitle>
         <DialogContent>

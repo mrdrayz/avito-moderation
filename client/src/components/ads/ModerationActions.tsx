@@ -115,7 +115,6 @@ const ModerationActions: React.FC<ModerationActionsProps> = ({ ad, onActionCompl
       </Typography>
       <Divider sx={{ mb: 2 }} />
 
-      {/* Текущий статус */}
       <Box sx={{ mb: 3 }}>
         <Typography variant="body2" color="text.secondary" gutterBottom>
           Текущий статус:
@@ -127,7 +126,6 @@ const ModerationActions: React.FC<ModerationActionsProps> = ({ ad, onActionCompl
         />
       </Box>
 
-      {/* Сообщения */}
       {error && (
         <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError(null)}>
           {error}
@@ -139,7 +137,6 @@ const ModerationActions: React.FC<ModerationActionsProps> = ({ ad, onActionCompl
         </Alert>
       )}
 
-      {/* Кнопки действий */}
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         <Button
           variant="contained"
@@ -178,7 +175,6 @@ const ModerationActions: React.FC<ModerationActionsProps> = ({ ad, onActionCompl
         </Button>
       </Box>
 
-      {/* Подсказка по горячим клавишам */}
       <Box sx={{ mt: 3, p: 2, bgcolor: 'grey.100', borderRadius: 1 }}>
         <Typography variant="caption" color="text.secondary">
           Горячие клавиши:
@@ -190,7 +186,6 @@ const ModerationActions: React.FC<ModerationActionsProps> = ({ ad, onActionCompl
         </Box>
       </Box>
 
-      {/* Диалог отклонения / доработки */}
       <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="sm" fullWidth>
         <DialogTitle>
           {dialogType === 'reject' ? 'Отклонение объявления' : 'Вернуть на доработку'}
