@@ -7,7 +7,6 @@ const PORT = process.env.PORT || 3001;
 
 app.use(express.json());
 
-// Путь к собранному клиенту
 const clientBuildPath = path.join(__dirname, '../client/dist');
 
 console.log('=== Server Debug Info ===');
@@ -19,10 +18,8 @@ if (fs.existsSync(clientBuildPath)) {
   console.log('Files in dist:', fs.readdirSync(clientBuildPath));
 }
 
-// API routes — ВАЖНО: должны быть ПЕРЕД статикой
 app.use('/api/v1', require('./src/routes/v1'));
 
-// API info endpoint
 app.get('/api', (req, res) => {
   res.json({
     message: 'API сервер для модерации объявлений',
@@ -30,11 +27,9 @@ app.get('/api', (req, res) => {
   });
 });
 
-// Serve static files from React app
 if (fs.existsSync(clientBuildPath)) {
   app.use(express.static(clientBuildPath));
   
-  // Handle React routing — ВСЕ остальные запросы отдают index.html
   app.get('*', (req, res) => {
     res.sendFile(path.join(clientBuildPath, 'index.html'));
   });
@@ -48,7 +43,6 @@ if (fs.existsSync(clientBuildPath)) {
   });
 }
 
-// Error handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({
